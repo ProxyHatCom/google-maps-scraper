@@ -189,9 +189,11 @@ export async function searchPlaces(query: string, opts: SearchOptions = {}): Pro
       if (exit) await pool.release(exit, served);
     }
   }
-  const hint = source
-    ? ""
-    : " No proxy is configured, so every try comes from this machine's IP; set PROXYHAT_USERNAME/PROXYHAT_PASSWORD or PROXY_URL.";
+  const hint = /Executable doesn't exist/i.test(lastError)
+    ? " No Chrome found: install Google Chrome, or run `npx patchright install chrome`."
+    : source
+      ? ""
+      : " No proxy is configured, so every try comes from this machine's IP; set PROXYHAT_USERNAME/PROXYHAT_PASSWORD or PROXY_URL.";
   return finish({
     status: refused > 0 && refused === exits ? "blocked" : "error",
     exits,

@@ -1,6 +1,6 @@
 {
   "name": "google-maps-places-scraper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Maps scraper: search places and get name, rating, reviews count, address, phone, website, hours, coordinates, place ID, rating breakdown, review topics and the reviews Google shows, as JSON. CLI and Node library. By ProxyHat.",
   "keywords": [
     "google-maps-scraper",
