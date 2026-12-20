@@ -1,0 +1,39 @@
+name: Release
+
+# On a published GitHub Release (tag vX.Y.Z): publishes `google-maps-places-scraper` to npm
+# with provenance (org secret NPM_TOKEN). package.json and the tag must carry the same version.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Version matches the tag
+        if: github.event_name == 'release'
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "v$v" = "${{ github.event.release.tag_name }}" || { echo "tag != v$v"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Publish to npm
+        # A re-run must not try to publish the same version again.
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "google-maps-places-scraper@$v" version >/dev/null 2>&1; then echo "$v is already on npm"; exit 0; fi
+          npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

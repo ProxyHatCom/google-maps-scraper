@@ -1,0 +1,60 @@
+{
+  "name": "google-maps-places-scraper",
+  "version": "0.1.0",
+  "description": "Google Maps scraper: search places and get name, rating, reviews count, address, phone, website, hours, coordinates, place ID, rating breakdown, review topics and the reviews Google shows, as JSON. CLI and Node library. By ProxyHat.",
+  "keywords": [
+    "google-maps-scraper",
+    "google-maps",
+    "google-places",
+    "places-scraper",
+    "google-reviews",
+    "local-business",
+    "lead-generation",
+    "web-scraping",
+    "residential-proxy",
+    "patchright"
+  ],
+  "homepage": "https://github.com/ProxyHatCom/google-maps-scraper",
+  "bugs": "https://github.com/ProxyHatCom/google-maps-scraper/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProxyHatCom/google-maps-scraper.git"
+  },
+  "license": "MIT",
+  "author": "ProxyHat (https://proxyhat.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "google-maps-scraper": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "google-serp-api": "^0.2.0",
+    "linkedom": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
