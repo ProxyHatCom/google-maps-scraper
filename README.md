@@ -30,7 +30,7 @@ npx google-maps-places-scraper "dentists in manchester" --country gb --limit 20 
 npx google-maps-places-scraper "plumbers in denver co" --limit 50 --csv plumbers.csv
 ```
 
-From a home connection it works without a proxy until Google starts asking for captchas. From a VPS or cloud server you need residential IPs, because Google refuses almost every datacenter IP. Any HTTP proxy works (`PROXY_URL`); with [ProxyHat](https://proxyhat.com/?ref=google-maps-scraper) you get residential IPs in 150+ countries, and the tool switches to a fresh IP when Google refuses one:
+From a home connection it works without a proxy until Google starts asking for captchas. From a VPS or cloud server you need residential IPs, because Google refuses almost every datacenter IP. Any HTTP proxy works (`PROXY_URL`); with [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=google-maps-scraper) you get residential IPs in 150+ countries, and the tool switches to a fresh IP when Google refuses one:
 
 ```bash
 export PROXYHAT_API_KEY=...            # or PROXYHAT_USERNAME + PROXYHAT_PASSWORD
@@ -127,8 +127,8 @@ Options: `country`, `limit`, `details`, `timeoutMs`, `maxExits` (how many IPs to
 
 ## Running at scale
 
-From one IP, Google Maps lets you run a handful of searches. Lead lists across many cities or daily monitoring of competitors' ratings need a pool of residential IPs that rotate per search and can be placed in the country or city you are researching. That is what [ProxyHat](https://proxyhat.com/?ref=google-maps-scraper) sells: residential proxies in 150+ countries, paid per GB. Set `PROXYHAT_API_KEY` and the tool handles the exits and country targeting itself.
+From one IP, Google Maps lets you run a handful of searches. Lead lists across many cities or daily monitoring of competitors' ratings need a pool of residential IPs that rotate per search and can be placed in the country or city you are researching. That is what [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=google-maps-scraper) sells: residential proxies in 150+ countries, paid per GB. Set `PROXYHAT_API_KEY` and the tool handles the exits and country targeting itself.
 
 ## License
 
-MIT © [ProxyHat](https://proxyhat.com/?ref=google-maps-scraper). Not affiliated with Google.
+MIT © [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=google-maps-scraper). Not affiliated with Google.
